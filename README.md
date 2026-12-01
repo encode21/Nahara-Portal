@@ -17,6 +17,12 @@ Portal web modern untuk mengelola kegiatan paguyuban, pendaftaran warga, dan kas
 - **Pendaftaran Publik** — Form di `/register` tanpa login
 - **Admin Panel** — Dashboard, manajemen kegiatan & kas (protected)
 
+## How it's built
+
+- **Stack:** Next.js 14 (App Router), TypeScript, Tailwind CSS, Supabase (Postgres, Auth, Storage, Realtime), deployed on Vercel. A PWA service worker handles push notifications.
+- **Security model:** admin accounts are invite-only, with roles in Supabase app metadata (`admin`, `estate`, `rtrw`, `ketua`, `it`, `sekretaris`). Access to resident data (KK/KTP) and finances is enforced by Row Level Security in the database, not just hidden in the UI. Public forms are hardened in their own migrations, and 31 SQL migrations track every schema change.
+- **AI-assisted:** I use Cursor as a pair programmer (plans live in `.cursor/plans`). I decide the product scope, data model and access rules, and review what the AI writes before it ships.
+
 ## Setup Lokal
 
 ### 1. Clone & Install
