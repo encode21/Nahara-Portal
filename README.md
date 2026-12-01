@@ -121,4 +121,4 @@ supabase/
 
 ## Lisensi
 
-Private — Paguyuban Nahara
+Source available untuk portfolio. Hak cipta © Paguyuban Nahara, tidak untuk digunakan ulang tanpa izin.
