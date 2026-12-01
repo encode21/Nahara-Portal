@@ -2,6 +2,8 @@
 
 Portal web modern untuk mengelola kegiatan paguyuban, pendaftaran warga, dan kas paguyuban perumahan Nahara.
 
+![Beranda Portal Nahara](docs/screenshot.jpg)
+
 ## Tech Stack
 
 - **Next.js 14** (App Router)
