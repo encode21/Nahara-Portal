@@ -121,4 +121,4 @@ supabase/
 
 ## Lisensi
 
-Source available untuk portfolio. Hak cipta © Paguyuban Nahara, tidak untuk digunakan ulang tanpa izin.
+Source available untuk portfolio. Hak cipta © Paguyuban Nahara, tidak untuk digunakan ulang tanpa izin. Lihat [LICENSE](LICENSE).
