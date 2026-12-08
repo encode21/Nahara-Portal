@@ -7,7 +7,8 @@ export type PortalRole =
   | "rtrw"
   | "ketua"
   | "it"
-  | "sekretaris";
+  | "sekretaris"
+  | "panitia";
 
 const REGISTRY_ROLES = new Set<PortalRole>([
   "admin",
@@ -57,7 +58,8 @@ export function getPortalRole(
     role === "rtrw" ||
     role === "ketua" ||
     role === "it" ||
-    role === "sekretaris"
+    role === "sekretaris" ||
+    role === "panitia"
   ) {
     return role;
   }
@@ -126,6 +128,7 @@ export function isRegistryAllowedPath(pathname: string): boolean {
 
 /** Default landing after login. */
 export function postLoginPath(user: User | null | undefined): string {
+  if (getPortalRole(user) === "panitia") return "/panitia-pencalonan";
   if (isPortalAdmin(user)) return "/dashboard";
   if (isRegistryOnly(user)) return "/data-warga";
   if (isPortalStaff(user)) return "/pengumuman";

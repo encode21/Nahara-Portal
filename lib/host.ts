@@ -157,6 +157,7 @@ const APP_HOP_PREFIXES = [
   "/contests",
   "/offline",
   "/register",
+  "/pencalonan",
   "/api",
 ] as const;
 
