@@ -131,13 +131,18 @@ export default function PencalonanPage() {
         </fieldset>
 
         {candidate && (
-          <div>
-            <label className="label" htmlFor="posisi">Posisi</label>
-            <select id="posisi" className="input" value={form.posisi} onChange={set("posisi")}>
-              <option value="ketua">Ketua paguyuban</option>
-              <option value="pengurus">Pengurus</option>
-            </select>
-          </div>
+          <fieldset className="space-y-2">
+            <legend className="label">Posisi</legend>
+            {[
+              { id: "ketua", label: "Ketua paguyuban" },
+              { id: "pengurus", label: "Pengurus" },
+            ].map((p) => (
+              <label key={p.id} className="flex items-center gap-2 text-sm text-slate-700">
+                <input type="radio" name="posisi" value={p.id} checked={form.posisi === p.id} onChange={set("posisi")} />
+                {p.label}
+              </label>
+            ))}
+          </fieldset>
         )}
 
         {form.jenis === "orang_lain" && (
@@ -154,7 +159,7 @@ export default function PencalonanPage() {
             </div>
             <div>
               <label className="label" htmlFor="alasan">Alasan mengusulkan</label>
-              <textarea id="alasan" className="input" rows={4} value={form.alasan} onChange={set("alasan")}
+              <textarea className="input min-h-24 resize-y" id="alasan" rows={4} value={form.alasan} onChange={set("alasan")}
                 required maxLength={TEXT_MAX} />
               <p className="mt-1 text-xs text-slate-500">
                 Nama kandidat tidak akan diumumkan sebelum yang bersangkutan menyatakan bersedia.
@@ -167,12 +172,12 @@ export default function PencalonanPage() {
           <>
             <div>
               <label className="label" htmlFor="visi">Visi</label>
-              <textarea id="visi" className="input" rows={3} value={form.visi} onChange={set("visi")}
+              <textarea className="input min-h-24 resize-y" id="visi" rows={3} value={form.visi} onChange={set("visi")}
                 required maxLength={TEXT_MAX} />
             </div>
             <div>
               <label className="label" htmlFor="misi">Misi</label>
-              <textarea id="misi" className="input" rows={5} value={form.misi} onChange={set("misi")}
+              <textarea className="input min-h-24 resize-y" id="misi" rows={5} value={form.misi} onChange={set("misi")}
                 required maxLength={TEXT_MAX} />
             </div>
           </>
@@ -182,9 +187,11 @@ export default function PencalonanPage() {
           <legend className="label">
             Masukan untuk kepengurusan saat ini{candidate ? " (opsional)" : ""}
           </legend>
-          <textarea className="input" rows={3} placeholder="Yang sudah berjalan baik" aria-label="Yang sudah berjalan baik"
+          <label className="block text-sm text-slate-600" htmlFor="feedback_baik">Yang sudah berjalan baik</label>
+          <textarea className="input min-h-24 resize-y" id="feedback_baik" rows={3}
             value={form.feedback_baik} onChange={set("feedback_baik")} maxLength={TEXT_MAX} />
-          <textarea className="input" rows={3} placeholder="Yang perlu diperbaiki" aria-label="Yang perlu diperbaiki"
+          <label className="block text-sm text-slate-600" htmlFor="feedback_perbaikan">Yang perlu diperbaiki</label>
+          <textarea className="input min-h-24 resize-y" id="feedback_perbaikan" rows={3}
             value={form.feedback_perbaikan} onChange={set("feedback_perbaikan")} maxLength={TEXT_MAX} />
         </fieldset>
 
