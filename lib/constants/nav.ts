@@ -13,6 +13,7 @@ import {
   Wrench,
   Activity,
   Radio,
+  Vote,
   type LucideIcon,
 } from "lucide-react";
 import type { AppSurface } from "@/lib/host";
@@ -59,6 +60,12 @@ const situasiNavItem: NavItem = {
   mobileLabel: "Situasi",
 };
 
+const panitiaNavItem: NavItem = {
+  href: "/panitia-pencalonan",
+  label: "Pencalonan",
+  icon: Vote,
+};
+
 const STAFF_NAV_HREFS = new Set([
   "/pengumuman",
   "/kegiatan",
@@ -80,8 +87,9 @@ export function getNavItemsForAccess(opts: {
   isAdmin: boolean;
   isStaff: boolean;
   isRegistryOnly?: boolean;
+  isPanitia?: boolean;
 }): NavItem[] {
-  const { surface, isAdmin, isStaff, isRegistryOnly = false } = opts;
+  const { surface, isAdmin, isStaff, isRegistryOnly = false, isPanitia = false } = opts;
 
   if (surface === "landing") {
     return [];
@@ -123,5 +131,6 @@ export function getNavItemsForAccess(opts: {
     return portalNavItems;
   }
 
-  return portalNavItems.filter((item) => !FINANCE_HREFS.has(item.href));
+  const items = portalNavItems.filter((item) => !FINANCE_HREFS.has(item.href));
+  return surface === "ops" && isPanitia ? [panitiaNavItem, ...items] : items;
 }

@@ -181,7 +181,7 @@ export function HeaderNav() {
   const supabase = createClient();
   const surface = useAppSurface();
   const hasMounted = useHasMounted();
-  const { isAdmin, isStaff, isRegistryOnly, isSecurity, user, loading } =
+  const { isAdmin, isStaff, isRegistryOnly, isSecurity, user, loading, role } =
     useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -223,8 +223,14 @@ export function HeaderNav() {
 
   const navItems = useMemo(
     () =>
-      getNavItemsForAccess({ surface, isAdmin, isStaff, isRegistryOnly }),
-    [surface, isAdmin, isStaff, isRegistryOnly],
+      getNavItemsForAccess({
+        surface,
+        isAdmin,
+        isStaff,
+        isRegistryOnly,
+        isPanitia: role === "panitia",
+      }),
+    [surface, isAdmin, isStaff, isRegistryOnly, role],
   );
 
   const opsLoginHref = buildOpsUrl("/login");
