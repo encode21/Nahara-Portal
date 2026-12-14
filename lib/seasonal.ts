@@ -4,7 +4,7 @@ export const YEAR_END_THEME = {
   startsAt: "2026-12-14T00:00:00+07:00",
   endsAt: "2027-01-06T00:00:00+07:00",
   greeting: "Selamat Natal 2026 & Tahun Baru 2027",
-  themeColor: "#f4eae0",
+  themeColor: "#f1e9de",
 } as const;
 
 export function isYearEndActive(now: number, enabled: boolean = YEAR_END_THEME.enabled): boolean {

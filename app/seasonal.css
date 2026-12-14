@@ -3,7 +3,7 @@
   --festive-pine: #122d23;
   --festive-gold: #e6cca0;
   --festive-ivory: #faf6ec;
-  --festive-header: #f4eae0;
+  --festive-header: #f1e9de;
 }
 
 .seasonal-serif { font-family: var(--font-festive), Georgia, serif; font-weight: 400; }
@@ -22,6 +22,9 @@
 }
 .seasonal-header-backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .seasonal-header-backdrop img { object-fit: cover; object-position: center 32%; }
+.seasonal-root[data-seasonal-surface="portal"] .seasonal-header-backdrop img {
+  mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+}
 .seasonal-header-backdrop .seasonal-flake { --fall: 180px; box-shadow: 0 .5px .8px #7f9bac88; }
 .seasonal-root[data-seasonal="true"][data-seasonal-surface="landing"] .seasonal-header[data-seasonal-home="true"] {
   position: absolute; inset: 0 0 auto; color: #1e342b;
