@@ -15,6 +15,7 @@ import {
   THEME_COLOR,
 } from "@/lib/constants/brand";
 import { getAppSurface, getLandingOrigin, getPortalOrigin } from "@/lib/host";
+import { IOS_STARTUP_IMAGES } from "@/lib/constants/ios-startup";
 import { PwaInstallPrompt } from "@/components/pwa/PwaInstallPrompt";
 import { AppLoaderShell } from "@/components/ui/AppLoaderShell";
 import { SeasonalThemeProvider } from "@/components/seasonal/SeasonalThemeProvider";
@@ -97,6 +98,9 @@ export async function generateMetadata(): Promise<Metadata> {
       capable: true,
       statusBarStyle: "default",
       title: isLanding ? SITE_SHORT_NAME : SITE_TITLE,
+      startupImage: surface === "portal"
+        ? IOS_STARTUP_IMAGES.map(({ url, media }) => ({ url, media }))
+        : undefined,
     },
     formatDetection: {
       telephone: false,
