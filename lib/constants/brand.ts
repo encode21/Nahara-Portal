@@ -65,4 +65,5 @@ export const SITE_KEYWORDS = [
   "pengaduan lingkungan nahara",
 ];
 
-export const THEME_COLOR = "#c9a84c";
+/** Browser/PWA chrome follows the portal's warm ivory surface (sand-50). */
+export const THEME_COLOR = "#fcfbf7";

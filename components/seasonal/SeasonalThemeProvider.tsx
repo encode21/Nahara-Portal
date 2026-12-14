@@ -4,7 +4,8 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { usePathname } from "next/navigation";
 import { isMalamPuncakStagePath } from "@/lib/agustusan/malam-puncak-path";
 import { type AppSurface } from "@/lib/host";
-import { isYearEndActive, nextSeasonalBoundary } from "@/lib/seasonal";
+import { THEME_COLOR } from "@/lib/constants/brand";
+import { isYearEndActive, nextSeasonalBoundary, YEAR_END_THEME } from "@/lib/seasonal";
 
 const SeasonalContext = createContext({
   surface: "portal" as AppSurface,
@@ -23,6 +24,12 @@ export function SeasonalThemeProvider({ initialActive, surface, children }: {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [visible, setVisible] = useState(true);
   const active = inSeason && !isMalamPuncakStagePath(pathname);
+
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content", active ? YEAR_END_THEME.themeColor : THEME_COLOR,
+    );
+  }, [active, pathname]);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;

@@ -5,6 +5,9 @@ import {
   SITE_TITLE,
   THEME_COLOR,
 } from "@/lib/constants/brand";
+import { isYearEndActive, YEAR_END_THEME } from "@/lib/seasonal";
+
+export const dynamic = "force-dynamic";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -15,8 +18,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#ffffff",
-    theme_color: THEME_COLOR,
+    background_color: THEME_COLOR,
+    theme_color: isYearEndActive(Date.now()) ? YEAR_END_THEME.themeColor : THEME_COLOR,
     lang: "id",
     dir: "ltr",
     categories: ["lifestyle", "utilities"],

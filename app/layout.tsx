@@ -18,7 +18,7 @@ import { getAppSurface, getLandingOrigin, getPortalOrigin } from "@/lib/host";
 import { PwaInstallPrompt } from "@/components/pwa/PwaInstallPrompt";
 import { AppLoaderShell } from "@/components/ui/AppLoaderShell";
 import { SeasonalThemeProvider } from "@/components/seasonal/SeasonalThemeProvider";
-import { isYearEndActive } from "@/lib/seasonal";
+import { isYearEndActive, YEAR_END_THEME } from "@/lib/seasonal";
 import "./globals.css";
 import "./seasonal.css";
 
@@ -119,12 +119,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = {
-  themeColor: THEME_COLOR,
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-};
+export function generateViewport(): Viewport {
+  return {
+    themeColor: isYearEndActive(Date.now()) ? YEAR_END_THEME.themeColor : THEME_COLOR,
+    width: "device-width",
+    initialScale: 1,
+    viewportFit: "cover",
+  };
+}
 
 export default async function RootLayout({
   children,
