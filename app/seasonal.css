@@ -29,6 +29,18 @@
   color: #1e342b;
 }
 
+/* iOS samples an opaque top bar for browser/PWA chrome; blur uses a fallback colour. */
+@media (max-width: 767px) {
+  .seasonal-root[data-seasonal-surface="portal"] .seasonal-header {
+    background-color: #fcfbf7;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .seasonal-root[data-seasonal="true"][data-seasonal-surface="portal"] .seasonal-header {
+    background-color: var(--festive-ivory);
+  }
+}
+
 .seasonal-hero { position: relative; isolation: isolate; overflow: hidden; background: #0e2016; color: var(--festive-ivory); }
 .seasonal-hero-art { position: absolute; inset: 0; }
 .seasonal-hero-image { object-fit: cover; object-position: center 56%; }
