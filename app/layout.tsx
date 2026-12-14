@@ -96,7 +96,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     appleWebApp: {
       capable: true,
-      statusBarStyle: "default",
+      statusBarStyle: surface === "portal" ? "black-translucent" : "default",
       title: isLanding ? SITE_SHORT_NAME : SITE_TITLE,
       startupImage: surface === "portal"
         ? IOS_STARTUP_IMAGES.map(({ url, media }) => ({ url, media }))
