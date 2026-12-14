@@ -26,9 +26,13 @@ export function SeasonalThemeProvider({ initialActive, surface, children }: {
   const active = inSeason && !isMalamPuncakStagePath(pathname);
 
   useEffect(() => {
+    const themeColor = active ? YEAR_END_THEME.themeColor : THEME_COLOR;
     document.querySelector('meta[name="theme-color"]')?.setAttribute(
-      "content", active ? YEAR_END_THEME.themeColor : THEME_COLOR,
+      "content", themeColor,
     );
+    // iOS also samples the page background for installed PWA status bars.
+    document.documentElement.style.backgroundColor = themeColor;
+    document.body.style.backgroundColor = themeColor;
   }, [active, pathname]);
 
   useEffect(() => {

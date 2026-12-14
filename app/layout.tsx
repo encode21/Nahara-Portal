@@ -122,6 +122,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export function generateViewport(): Viewport {
   return {
     themeColor: isYearEndActive(Date.now()) ? YEAR_END_THEME.themeColor : THEME_COLOR,
+    colorScheme: "light",
     width: "device-width",
     initialScale: 1,
     viewportFit: "cover",
@@ -134,10 +135,12 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const surface = getAppSurface((await headers()).get("host"));
+  const seasonalActive = isYearEndActive(Date.now());
+  const themeColor = seasonalActive ? YEAR_END_THEME.themeColor : THEME_COLOR;
   return (
-    <html lang="id">
-      <body className={`${jakarta.variable} ${syne.variable} ${festiveSerif.variable} max-w-[100%] overflow-x-clip font-sans`}>
-        <SeasonalThemeProvider initialActive={isYearEndActive(Date.now())} surface={surface}>
+    <html lang="id" style={{ backgroundColor: themeColor, colorScheme: "light" }}>
+      <body style={{ backgroundColor: themeColor }} className={`${jakarta.variable} ${syne.variable} ${festiveSerif.variable} max-w-[100%] overflow-x-clip font-sans`}>
+        <SeasonalThemeProvider initialActive={seasonalActive} surface={surface}>
           <AppLoaderShell>
             {children}
             <PwaInstallPrompt />
