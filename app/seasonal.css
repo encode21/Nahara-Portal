@@ -17,6 +17,9 @@
 .seasonal-login .seasonal-login-header {
   isolation: isolate; background: var(--festive-header); border-color: #e1d8c7; padding-block: 10px;
 }
+.seasonal-root[data-seasonal="true"] .seasonal-app-shell {
+  background: var(--festive-header);
+}
 .seasonal-header-backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .seasonal-header-backdrop img { object-fit: cover; object-position: center 32%; }
 .seasonal-header-backdrop .seasonal-flake { --fall: 180px; box-shadow: 0 .5px .8px #7f9bac88; }
@@ -123,7 +126,6 @@
   .seasonal-welcome-garland { width: 260px; height: 87px; top: -25px; right: -120px; }
 }
 @media (max-width: 767px) {
-  .seasonal-root[data-seasonal="true"] .seasonal-app-shell,
   .seasonal-login {
     background: linear-gradient(180deg, #eee1c8 0, #faf5e9 520px, #f3ebda 100%);
   }
