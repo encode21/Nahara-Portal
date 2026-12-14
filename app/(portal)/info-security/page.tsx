@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { Suspense, useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -587,12 +589,12 @@ function UsersTab({
             </div>
             <div>
               <label className="label">Hubungkan ke Petugas (opsional)</label>
-              <select className="input" value={form.staff_id} onChange={(e) => onFormChange({ ...form, staff_id: e.target.value })}>
+              <Select className="input" value={form.staff_id} onValueChange={(value) => onFormChange({ ...form, staff_id: value })}>
                 <option value="">— Tidak dihubungkan —</option>
                 {staffList.map((s) => (
                   <option key={s.id} value={s.id}>{s.nama}{s.jabatan ? ` — ${s.jabatan}` : ""}</option>
                 ))}
-              </select>
+              </Select>
             </div>
           </div>
           <label className="flex items-center gap-2 text-sm text-slate-600">

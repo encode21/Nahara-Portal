@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { Suspense, useEffect, useState, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -229,10 +231,10 @@ function PengaduanPageContent() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <select
+        <Select
           className="input w-auto"
           value={kategoriFilter}
-          onChange={(e) => setKategoriFilter(e.target.value)}
+          onValueChange={(value) => setKategoriFilter(value)}
         >
           <option value="">Semua Kategori</option>
           {PENGADUAN_KATEGORI.map((k) => (
@@ -240,7 +242,7 @@ function PengaduanPageContent() {
               {k}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       {loading ? (

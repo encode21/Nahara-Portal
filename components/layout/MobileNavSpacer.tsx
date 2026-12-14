@@ -13,6 +13,7 @@ export function MobileNavSpacer({
   return (
     <div
       className={cn(
+        "seasonal-mobile-spacer",
         surface === "portal" &&
           "pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-0",
       )}

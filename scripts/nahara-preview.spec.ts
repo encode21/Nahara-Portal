@@ -24,10 +24,12 @@ test.describe("mobile rendering and bounded resident UI", () => {
     const triangles = () => page.locator("[data-render-triangles]").evaluate((e) => Number(e.getAttribute("data-render-triangles")));
     const mobileTriangles = await triangles();
     expect(mobileTriangles).toBeGreaterThan(0);
-    await page.getByLabel("Kualitas 3D").selectOption("standard");
+    await page.getByRole("combobox", { name: "Kualitas 3D", exact: true }).click();
+    await page.getByRole("option", { name: "Standar", exact: true }).click();
     await expect.poll(dpr).toBeCloseTo(1.5, 1);
     await expect.poll(triangles).toBeGreaterThan(mobileTriangles);
-    await page.getByLabel("Kualitas 3D").selectOption("mobile");
+    await page.getByRole("combobox", { name: "Kualitas 3D", exact: true }).click();
+    await page.getByRole("option", { name: "Hemat / mobile", exact: true }).click();
     await expect.poll(triangles).toBeLessThanOrEqual(mobileTriangles);
     await popup.getByRole("button", { name: "Fokus Rumah", exact: true }).tap();
     await expect(scene).toHaveAttribute("data-camera-transition", "ready");

@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -219,14 +221,14 @@ export function PeakRegistrationForm({ edition, year }: Props) {
               <label className="label" htmlFor="blok_row">
                 Blok
               </label>
-              <select
+              <Select
                 id="blok_row"
                 className="input"
                 value={form.blok_row}
-                onChange={(e) =>
+                onValueChange={(value) =>
                   setForm((f) => ({
                     ...f,
-                    blok_row: e.target.value,
+                    blok_row: value,
                     nomor_kavling: "",
                     warga_id: null,
                   }))
@@ -239,20 +241,20 @@ export function PeakRegistrationForm({ edition, year }: Props) {
                     {row}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
             <div>
               <label className="label" htmlFor="nomor_kavling">
                 Nomor rumah
               </label>
-              <select
+              <Select
                 id="nomor_kavling"
                 className="input"
                 value={form.nomor_kavling}
-                onChange={(e) =>
+                onValueChange={(value) =>
                   setForm((f) => ({
                     ...f,
-                    nomor_kavling: e.target.value,
+                    nomor_kavling: value,
                     warga_id: null,
                     participant_name: "",
                   }))
@@ -266,7 +268,7 @@ export function PeakRegistrationForm({ edition, year }: Props) {
                     {String(n).padStart(2, "0")}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
           </div>
           {householdLabel && (
@@ -301,14 +303,14 @@ export function PeakRegistrationForm({ edition, year }: Props) {
             <label className="label" htmlFor="participant_role">
               Peserta
             </label>
-            <select
+            <Select
               id="participant_role"
               className="input"
               value={form.participant_role}
-              onChange={(e) =>
+              onValueChange={(value) =>
                 setForm((f) => ({
                   ...f,
-                  participant_role: e.target.value as PeakParticipantRole | "",
+                  participant_role: value as PeakParticipantRole | "",
                 }))
               }
               required
@@ -320,7 +322,7 @@ export function PeakRegistrationForm({ edition, year }: Props) {
               <option value="istri" disabled={slotInfo.roles.includes("istri")}>
                 Istri
               </option>
-            </select>
+            </Select>
           </div>
           <div>
             <label className="label" htmlFor="phone">

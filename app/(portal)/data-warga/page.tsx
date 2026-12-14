@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type {
@@ -358,10 +360,10 @@ export default function DataWargaPage() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <select
+        <Select
           className="input w-auto"
           value={blokFilter}
-          onChange={(e) => setBlokFilter(e.target.value)}
+          onValueChange={(value) => setBlokFilter(value)}
         >
           <option value="">Semua Blok</option>
           {BLOK_ROWS.map((b) => (
@@ -369,7 +371,7 @@ export default function DataWargaPage() {
               {b}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       {showForm && (
@@ -402,10 +404,10 @@ export default function DataWargaPage() {
             </div>
             <div>
               <label className="label">Blok Row</label>
-              <select
+              <Select
                 className="input"
                 value={form.blok_row}
-                onChange={(e) => setForm({ ...form, blok_row: e.target.value })}
+                onValueChange={(value) => setForm({ ...form, blok_row: value })}
                 required
               >
                 <option value="">Pilih</option>
@@ -414,7 +416,7 @@ export default function DataWargaPage() {
                     {b}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
             <div>
               <label className="label">Nomor Kavling</label>
@@ -429,20 +431,20 @@ export default function DataWargaPage() {
             </div>
             <div>
               <label className="label">Status Hunian</label>
-              <select
+              <Select
                 className="input"
                 value={form.status_hunian}
-                onChange={(e) =>
+                onValueChange={(value) =>
                   setForm({
                     ...form,
-                    status_hunian: e.target.value as Warga["status_hunian"],
+                    status_hunian: value as Warga["status_hunian"],
                   })
                 }
               >
                 <option value="Tetap">Tetap</option>
                 <option value="Kontrak">Kontrak</option>
                 <option value="Kosong">Kosong</option>
-              </select>
+              </Select>
             </div>
             <div>
               <label className="label">Telepon</label>
@@ -577,16 +579,16 @@ export default function DataWargaPage() {
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
                     <label className="label">Jenis</label>
-                    <select
+                    <Select
                       className="input"
                       value={uploadJenis}
-                      onChange={(e) =>
-                        setUploadJenis(e.target.value as WargaDokumenJenis)
+                      onValueChange={(value) =>
+                        setUploadJenis(value as WargaDokumenJenis)
                       }
                     >
                       <option value="kk">Kartu Keluarga</option>
                       <option value="ktp">KTP</option>
-                    </select>
+                    </Select>
                   </div>
                   <div>
                     <label className="label">Nomor (opsional)</label>
@@ -681,13 +683,13 @@ export default function DataWargaPage() {
                     }
                     required
                   />
-                  <select
+                  <Select
                     className="input"
                     value={anggotaForm.hubungan}
-                    onChange={(e) =>
+                    onValueChange={(value) =>
                       setAnggotaForm({
                         ...anggotaForm,
-                        hubungan: e.target.value as WargaAnggotaHubungan,
+                        hubungan: value as WargaAnggotaHubungan,
                       })
                     }
                   >
@@ -698,7 +700,7 @@ export default function DataWargaPage() {
                         {HUBUNGAN_LABEL[h]}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                   <div className="flex gap-2">
                     <input
                       className="input flex-1"

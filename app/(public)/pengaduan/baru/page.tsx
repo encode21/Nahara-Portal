@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -117,9 +119,9 @@ export default function PengaduanBaruPage() {
 
         <div>
           <label className="label">Kategori</label>
-          <select className="input" value={form.kategori} onChange={(e) => setForm({ ...form, kategori: e.target.value })}>
+          <Select className="input" value={form.kategori} onValueChange={(value) => setForm({ ...form, kategori: value })}>
             {PENGADUAN_KATEGORI.map((k) => <option key={k} value={k}>{k}</option>)}
-          </select>
+          </Select>
         </div>
 
         <div>

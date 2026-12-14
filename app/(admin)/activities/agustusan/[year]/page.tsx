@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -715,11 +717,11 @@ export default function AdminEditionPage() {
       {(tab === "peserta" || tab === "juara") && (
         <div>
           <label className="label">Pilih lomba</label>
-          <select
+          <Select
             className="input max-w-md"
             value={selectedId}
-            onChange={(e) => {
-              setSelectedId(e.target.value);
+            onValueChange={(value) => {
+              setSelectedId(value);
               resetResultForm();
             }}
           >
@@ -728,7 +730,7 @@ export default function AdminEditionPage() {
                 {c.title} ({CONTEST_CATEGORY_LABELS[c.category]})
               </option>
             ))}
-          </select>
+          </Select>
         </div>
       )}
 
@@ -899,15 +901,15 @@ export default function AdminEditionPage() {
             )}
             <div>
               <label className="label">Peringkat</label>
-              <select
+              <Select
                 className="input"
                 value={resultForm.rank}
-                onChange={(e) => setResultForm({ ...resultForm, rank: e.target.value })}
+                onValueChange={(value) => setResultForm({ ...resultForm, rank: value })}
               >
                 <option value="1">1</option>
                 <option value="2">2</option>
                 <option value="3">3</option>
-              </select>
+              </Select>
             </div>
             <div>
               <label className="label">Nama juara</label>
@@ -1068,11 +1070,11 @@ export default function AdminEditionPage() {
             </div>
             <div>
               <label className="label">Kategori</label>
-              <select
+              <Select
                 className="input"
                 value={galleryCategory}
-                onChange={(e) =>
-                  setGalleryCategory(e.target.value as GalleryCategory)
+                onValueChange={(value) =>
+                  setGalleryCategory(value as GalleryCategory)
                 }
               >
                 {GALLERY_CATEGORIES.map((cat) => (
@@ -1080,7 +1082,7 @@ export default function AdminEditionPage() {
                     {GALLERY_CATEGORY_LABELS[cat]}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
             {galleryMediaType === "video" ? (
               <div className="space-y-3">
@@ -1164,7 +1166,7 @@ export default function AdminEditionPage() {
                         <span className="ml-1 text-slate-400">(draft)</span>
                       )}
                     </p>
-                    <select
+                    <Select
                       className="input py-1 text-xs"
                       value={
                         GALLERY_CATEGORIES.includes(
@@ -1173,10 +1175,10 @@ export default function AdminEditionPage() {
                           ? item.category
                           : "dokumentasi"
                       }
-                      onChange={(e) =>
+                      onValueChange={(value) =>
                         updateGalleryCategory(
                           item,
-                          e.target.value as GalleryCategory
+                          value as GalleryCategory
                         )
                       }
                     >
@@ -1185,7 +1187,7 @@ export default function AdminEditionPage() {
                           {GALLERY_CATEGORY_LABELS[cat]}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"

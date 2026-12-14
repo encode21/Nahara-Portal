@@ -82,26 +82,26 @@ export function NotificationItem({ item, wargaId, onRead }: Props) {
   }
 
   return (
-    <div
+    <li
       className={cn(
-        "rounded-2xl border px-3.5 py-3 transition",
+        "relative px-4 py-4 transition",
         unread
-          ? "border-sand-200 bg-gold/[0.07]"
-          : "border-transparent bg-transparent"
+          ? "bg-[#fcfaf3]"
+          : "bg-white"
       )}
     >
       <button
         type="button"
         onClick={() => void open()}
-        className="flex w-full items-start gap-3 text-left hover:opacity-95"
+        className="flex w-full items-start gap-3 rounded-lg text-left transition hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-dark"
       >
         <span
           className={cn(
-            "mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
+            "flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
             meta.iconTone
           )}
         >
-          <Icon className="h-5 w-5" strokeWidth={1.75} />
+          <Icon className="h-6 w-6" strokeWidth={2} aria-hidden="true" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="flex items-start justify-between gap-2">
@@ -114,16 +114,15 @@ export function NotificationItem({ item, wargaId, onRead }: Props) {
               {item.title}
             </span>
             {unread && (
-              <span
-                className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold"
-                aria-label="Belum dibaca"
-              />
+              <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#9b752f]">
+                <span className="sr-only">Belum dibaca</span>
+              </span>
             )}
           </span>
-          <span className="mt-0.5 line-clamp-2 text-sm text-ink-soft">
+          <span className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-ink-soft">
             {item.message}
           </span>
-          <span className="mt-1 block text-xs text-ink-faint">
+          <span className="mt-2 block text-[11px] text-ink-soft">
             {timeAgo(item.created_at)}
           </span>
         </span>
@@ -139,22 +138,21 @@ export function NotificationItem({ item, wargaId, onRead }: Props) {
           />
         </div>
       )}
-    </div>
+    </li>
   );
 }
 
-export function NotificationEmptyState() {
+export function NotificationEmptyState({ category }: { category?: string }) {
   return (
-    <div className="flex flex-col items-center px-6 py-16 text-center">
+    <div className="flex flex-col items-center rounded-2xl border border-sand-200 bg-white px-6 py-12 text-center">
       <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sand-100 text-ink-faint">
-        <Bell className="h-7 w-7" strokeWidth={1.5} />
+        <Bell className="h-6 w-6" strokeWidth={2} aria-hidden="true" />
       </span>
       <h2 className="mt-4 font-display text-lg font-semibold text-ink">
-        Belum ada notifikasi
+        {category ? `Belum ada notifikasi ${category.toLowerCase()}` : "Belum ada notifikasi"}
       </h2>
       <p className="mt-1.5 max-w-sm text-sm text-ink-soft">
-        Informasi terbaru dari Pengumuman, Kegiatan, perkembangan Pengaduan, dan
-        alert Darurat (gempa BMKG) akan muncul di sini.
+        Kabar terbaru untuk rumah Anda akan muncul di sini.
       </p>
       <Link href="/pengumuman" className="btn-secondary mt-6">
         Lihat Pengumuman

@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -279,11 +281,11 @@ export default function DoorPrizeSpinPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <select
+          <Select
             id="prize"
             className="input min-w-[12rem] border-slate-200 bg-white py-2 text-sm"
             value={prizeId}
-            onChange={(e) => setPrizeId(e.target.value)}
+            onValueChange={(value) => setPrizeId(value)}
             disabled={spinning}
             aria-label="Pilih hadiah"
           >
@@ -292,7 +294,7 @@ export default function DoorPrizeSpinPage() {
                 {p.name} · kuota {p.quantity}
               </option>
             ))}
-          </select>
+          </Select>
           <button
             type="button"
             className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition ${
@@ -318,11 +320,11 @@ export default function DoorPrizeSpinPage() {
           (berguna untuk test push).
         </p>
         <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-          <select
+          <Select
             className="input flex-1 text-sm"
             value={forceId}
             disabled={spinning}
-            onChange={(e) => setForceId(e.target.value)}
+            onValueChange={(value) => setForceId(value)}
           >
             <option value="">Pilih peserta…</option>
             {eligible.map((r) => (
@@ -330,7 +332,7 @@ export default function DoorPrizeSpinPage() {
                 {r.household_label} — {r.participant_name} ({r.registration_code})
               </option>
             ))}
-          </select>
+          </Select>
           <button
             type="button"
             className="btn-primary shrink-0"

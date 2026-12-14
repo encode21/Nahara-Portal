@@ -19,13 +19,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { getNavItemsForAccess } from "@/lib/constants/nav";
 import { useAuth } from "@/lib/hooks/useAuth";
-import { useAppSurface, useHasMounted } from "@/lib/hooks/useAppSurface";
+import { useHasMounted } from "@/lib/hooks/useAppSurface";
 import { buildLandingUrl, buildOpsUrl, buildPortalUrl } from "@/lib/host";
 import { NaharaLogo } from "./NaharaLogo";
 import { SecurityNotificationBell } from "./SecurityNotificationBell";
 import { isMalamPuncakStagePath } from "@/lib/agustusan/malam-puncak-path";
 import { WargaIdentityChip } from "@/components/warga/WargaIdentityChip";
 import { PortalDesktopNav } from "@/components/layout/PortalDesktopNav";
+import { SeasonalHeader, SeasonalFooter } from "@/components/seasonal/SeasonalDecorations";
+import { useSeasonalTheme } from "@/components/seasonal/SeasonalThemeProvider";
 
 function UserMenu({
   userName,
@@ -179,7 +181,7 @@ export function HeaderNav() {
   const pathname = usePathname();
   const router = useRouter();
   const supabase = createClient();
-  const surface = useAppSurface();
+  const { surface } = useSeasonalTheme();
   const hasMounted = useHasMounted();
   const { isAdmin, isStaff, isRegistryOnly, isSecurity, user, loading, role } =
     useAuth();
@@ -279,8 +281,9 @@ export function HeaderNav() {
 
   return (
     <header
+      data-seasonal-home={pathname === "/"}
       className={cn(
-        "z-50 w-full max-w-[100%]",
+        "seasonal-header z-50 w-full max-w-[100%]",
         landingOverlay
           ? "absolute inset-x-0 top-0 border-b border-white/10 bg-slate-950/25 backdrop-blur-sm"
           : "sticky top-0 border-b border-sand-200 bg-white/90 shadow-soft backdrop-blur",
@@ -532,13 +535,14 @@ export function HeaderNav() {
           </div>,
           document.body,
         )}
+      <SeasonalHeader />
     </header>
   );
 }
 
 export function Footer() {
   const pathname = usePathname();
-  const surface = useAppSurface();
+  const { surface } = useSeasonalTheme();
   const portalHome = buildPortalUrl("/dashboard");
   const landingHome = buildLandingUrl("/");
 
@@ -546,7 +550,8 @@ export function Footer() {
 
   if (surface === "landing") {
     return (
-      <footer className="border-t border-white/10 bg-[#0f1419] px-5 py-8 text-center text-xs text-white/50">
+      <footer className="seasonal-footer border-t border-white/10 bg-[#0f1419] px-5 py-8 text-center text-xs text-white/50">
+        <SeasonalFooter />
         <p className="font-display text-sm font-semibold text-white/80">
           Cluster Nahara · Cimanggis Golf Estate (CGE)
         </p>
@@ -570,34 +575,29 @@ export function Footer() {
   }
 
   return (
-    <footer className="border-t border-gold/15 bg-white py-4 text-center text-xs text-ink-soft">
+    <footer className="seasonal-footer border-t border-gold/15 bg-white px-5 py-6 text-center text-xs text-ink-soft">
+      <SeasonalFooter />
       <p>
-        © {new Date().getFullYear()} Nahara Portal Warga. All rights reserved.
+        © {new Date().getFullYear()} Paguyuban Warga Nahara
       </p>
-      <p className="mt-1 space-x-3">
-        <a
-          href={landingHome}
-          className="text-gold-dark underline decoration-gold/30 underline-offset-2 hover:decoration-gold"
-        >
-          Beranda
-        </a>
+      <p className="mt-2 flex flex-wrap items-center justify-center gap-x-5">
         <Link
           href="/panduan"
-          className="text-gold-dark underline decoration-gold/30 underline-offset-2 hover:decoration-gold"
+          className="inline-flex min-h-11 items-center text-gold-dark underline decoration-gold/30 underline-offset-2 hover:decoration-gold"
         >
           Panduan Penggunaan
         </Link>
         {surface === "portal" ? (
           <a
             href={landingHome}
-            className="text-gold-dark underline decoration-gold/30 underline-offset-2 hover:decoration-gold"
+            className="inline-flex min-h-11 items-center text-gold-dark underline decoration-gold/30 underline-offset-2 hover:decoration-gold"
           >
-            Situs publik
+            Situs Nahara
           </a>
         ) : (
           <a
             href={portalHome}
-            className="text-gold-dark underline decoration-gold/30 underline-offset-2 hover:decoration-gold"
+            className="inline-flex min-h-11 items-center text-gold-dark underline decoration-gold/30 underline-offset-2 hover:decoration-gold"
           >
             Portal warga
           </a>

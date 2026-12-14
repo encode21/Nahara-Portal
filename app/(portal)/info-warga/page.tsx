@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useEffect, useState, useCallback } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Warga } from "@/lib/types";
@@ -129,10 +131,10 @@ export default function InfoWargaPage() {
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
           <input className="input pl-10" placeholder="Cari nama atau blok..." value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
-        <select className="input w-auto" value={blokFilter} onChange={(e) => setBlokFilter(e.target.value)}>
+        <Select className="input w-auto" value={blokFilter} onValueChange={(value) => setBlokFilter(value)}>
           <option value="">Semua Blok</option>
           {BLOK_ROWS.map((b) => <option key={b} value={b}>{b}</option>)}
-        </select>
+        </Select>
       </div>
 
       {showForm && canEdit && (
@@ -150,10 +152,10 @@ export default function InfoWargaPage() {
             </div>
             <div>
               <label className="label">Blok Row</label>
-              <select className="input" value={form.blok_row} onChange={(e) => setForm({ ...form, blok_row: e.target.value })} required>
+              <Select className="input" value={form.blok_row} onValueChange={(value) => setForm({ ...form, blok_row: value })} required>
                 <option value="">Pilih</option>
                 {BLOK_ROWS.map((b) => <option key={b} value={b}>{b}</option>)}
-              </select>
+              </Select>
             </div>
             <div>
               <label className="label">Nomor Kavling</label>
@@ -161,11 +163,11 @@ export default function InfoWargaPage() {
             </div>
             <div>
               <label className="label">Status Hunian</label>
-              <select className="input" value={form.status_hunian} onChange={(e) => setForm({ ...form, status_hunian: e.target.value as Warga["status_hunian"] })}>
+              <Select className="input" value={form.status_hunian} onValueChange={(value) => setForm({ ...form, status_hunian: value as Warga["status_hunian"] })}>
                 <option value="Tetap">Tetap</option>
                 <option value="Kontrak">Kontrak</option>
                 <option value="Kosong">Kosong</option>
-              </select>
+              </Select>
             </div>
             <div>
               <label className="label">Telepon</label>

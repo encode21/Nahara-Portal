@@ -11,8 +11,11 @@ import {
 import { buildPortalUrl } from "@/lib/host";
 import { LoadingSpinner } from "@/components/ui/Loading";
 import { NaharaLogo } from "@/components/layout/NaharaLogo";
+import { useSeasonalTheme } from "@/components/seasonal/SeasonalThemeProvider";
+import { SeasonalHeader, SeasonalLoginGreeting } from "@/components/seasonal/SeasonalDecorations";
 
 function LoginForm() {
+  const { active: seasonalActive } = useSeasonalTheme();
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectParam = searchParams.get("redirect");
@@ -59,12 +62,14 @@ function LoginForm() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
-      <div className="border-b border-gold/15 px-4 py-4">
+    <div className={`flex min-h-screen flex-col bg-white${seasonalActive ? " seasonal-login" : ""}`}>
+      <div className="seasonal-login-header border-b border-gold/15 px-4 py-4">
         <NaharaLogo className="h-14 lg:h-16" />
+        <SeasonalHeader />
       </div>
       <div className="flex flex-1 items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md">
+        <div className="seasonal-login-content w-full max-w-md">
+          <SeasonalLoginGreeting />
           <div className="mb-8 text-center">
             <h1 className="font-display text-2xl font-bold text-slate-900">
               Masuk Pengurus

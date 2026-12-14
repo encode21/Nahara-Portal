@@ -83,6 +83,18 @@ Buka [http://localhost:3000](http://localhost:3000)
 | `/activities/[id]` | Detail kegiatan + peserta |
 | `/kas`             | Kelola kas                |
 
+## Tema Natal & Tahun Baru 2026–2027
+
+Tema bersama landing, portal, dan ops diatur di `lib/seasonal.ts`. Periode aktif
+14 Desember 2026 sampai sebelum 6 Januari 2027 pukul 00.00 WIB, tanpa pengulangan
+tahunan. Ubah `YEAR_END_THEME.enabled` menjadi `false` lalu deploy untuk
+menonaktifkannya lebih awal. Setelah periode berakhir, tampilan biasa kembali.
+Animasi menghormati reduced motion perangkat dan berhenti ketika area tidak
+terlihat atau tab tersembunyi. Navigasi kaca dengan ikon saja dan tumpukan salju
+hanya berlaku selama tema aktif. Tampilan mobile memakai foto Natal vertikal.
+
+Tes batas waktu: `node --test scripts/seasonal-theme.test.cjs`.
+
 ## Deploy ke Vercel
 
 1. Push repo ke GitHub

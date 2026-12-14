@@ -6,6 +6,7 @@ import {
   AGUSTUSAN_TITLE,
 } from "@/lib/constants/agustusan";
 import { createClient } from "@/lib/supabase/server";
+import { SeasonalLanding } from "@/components/seasonal/SeasonalLanding";
 
 type PengumumanRow = {
   id: string;
@@ -66,6 +67,7 @@ export async function LandingPage() {
 
   return (
     <div className="w-full bg-white">
+      <SeasonalLanding>
       {/* Compact community banner — brand first for SEO */}
       <section className="relative isolate w-full overflow-hidden bg-slate-900">
         <div className="relative h-[300px] w-full sm:h-[360px] lg:h-[400px]">
@@ -146,6 +148,8 @@ export async function LandingPage() {
           </div>
         </div>
       </section>
+
+      </SeasonalLanding>
 
       {/* Berita / pengumuman — fokus untuk share */}
       <section className="border-b border-slate-200 bg-white px-5 py-12 sm:px-6 sm:py-14">

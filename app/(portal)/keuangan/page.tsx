@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useEffect, useState, useCallback } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { KasEntry } from "@/lib/types";
@@ -263,10 +265,10 @@ export default function KeuanganPage() {
           value={monthFilter}
           onChange={(e) => setMonthFilter(e.target.value)}
         />
-        <select
+        <Select
           className="input w-auto"
           value={categoryFilter}
-          onChange={(e) => setCategoryFilter(e.target.value)}
+          onValueChange={(value) => setCategoryFilter(value)}
         >
           <option value="">Semua Kategori</option>
           {CATEGORIES.map((c) => (
@@ -274,7 +276,7 @@ export default function KeuanganPage() {
               {c}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       {showTransfer && isAdmin && (
@@ -293,16 +295,16 @@ export default function KeuanganPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="label">Tipe</label>
-              <select
+              <Select
                 className="input"
                 value={form.type}
-                onChange={(e) =>
-                  setForm({ ...form, type: e.target.value as "pemasukan" | "pengeluaran" })
+                onValueChange={(value) =>
+                  setForm({ ...form, type: value as "pemasukan" | "pengeluaran" })
                 }
               >
                 <option value="pemasukan">Pemasukan</option>
                 <option value="pengeluaran">Pengeluaran</option>
-              </select>
+              </Select>
             </div>
             <div>
               <label className="label">Nominal</label>
@@ -316,17 +318,17 @@ export default function KeuanganPage() {
             </div>
             <div>
               <label className="label">Kategori</label>
-              <select
+              <Select
                 className="input"
                 value={form.category}
-                onChange={(e) => setForm({ ...form, category: e.target.value })}
+                onValueChange={(value) => setForm({ ...form, category: value })}
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c}>
                     {c}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
             <div>
               <label className="label">Tanggal</label>

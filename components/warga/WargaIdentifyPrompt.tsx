@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { BLOK_ROWS, SITEPLAN_ROWS, isAllowedLotNumber } from "@/lib/constants/cluster-layout";
@@ -117,12 +119,12 @@ export function WargaIdentifyPrompt() {
             <label className="label" htmlFor="identify-blok">
               Blok
             </label>
-            <select
+            <Select
               id="identify-blok"
               className="input"
               value={blokRow}
-              onChange={(e) => {
-                setBlokRow(e.target.value);
+              onValueChange={(value) => {
+                setBlokRow(value);
                 setNomor("");
                 setError(null);
               }}
@@ -133,19 +135,19 @@ export function WargaIdentifyPrompt() {
                   {b}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
           <div>
             <label className="label" htmlFor="identify-nomor">
               Nomor rumah
             </label>
-            <select
+            <Select
               id="identify-nomor"
               className="input"
               value={nomor}
               disabled={!blokRow}
-              onChange={(e) => {
-                setNomor(e.target.value);
+              onValueChange={(value) => {
+                setNomor(value);
                 setError(null);
               }}
             >
@@ -155,7 +157,7 @@ export function WargaIdentifyPrompt() {
                   {String(n).padStart(2, "0")}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
         </div>
 

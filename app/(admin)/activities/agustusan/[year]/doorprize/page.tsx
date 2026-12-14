@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -204,10 +206,10 @@ export default function AdminDoorPrizePage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <select
+          <Select
             className="input"
             value={blokFilter}
-            onChange={(e) => setBlokFilter(e.target.value)}
+            onValueChange={(value) => setBlokFilter(value)}
           >
             <option value="">Semua blok</option>
             {PEAK_BLOK_ROWS.map((b) => (
@@ -215,19 +217,19 @@ export default function AdminDoorPrizePage() {
                 {b}
               </option>
             ))}
-          </select>
-          <select
+          </Select>
+          <Select
             className="input"
             value={statusFilter}
-            onChange={(e) =>
-              setStatusFilter(e.target.value as "" | PeakRegistrationStatus)
+            onValueChange={(value) =>
+              setStatusFilter(value as "" | PeakRegistrationStatus)
             }
           >
             <option value="">Semua status</option>
             <option value="verified">verified</option>
             <option value="pending">pending</option>
             <option value="cancelled">cancelled</option>
-          </select>
+          </Select>
         </div>
 
         <div className="overflow-x-auto">

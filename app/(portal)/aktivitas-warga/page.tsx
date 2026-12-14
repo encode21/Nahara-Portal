@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Activity, Search } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -183,16 +185,16 @@ export default function AktivitasWargaPage() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <select
+        <Select
           className="input w-auto"
           value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
+          onValueChange={(value) => setStatusFilter(value as StatusFilter)}
         >
           <option value="all">Semua ({summary.total})</option>
           <option value="online">Online</option>
           <option value="active7d">Aktif 7 hari</option>
           <option value="inactive">Tidak aktif</option>
-        </select>
+        </Select>
       </div>
 
       {loading ? (

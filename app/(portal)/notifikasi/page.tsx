@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CheckCheck } from "lucide-react";
+import { CheckCheck, House } from "lucide-react";
 import { useWargaIdentity } from "@/lib/hooks/useWargaIdentity";
 import { usePortalNotifications } from "@/lib/hooks/usePortalNotifications";
 import {
@@ -19,12 +19,11 @@ import {
   NotificationItem,
 } from "@/components/notifications/NotificationItem";
 import { NotificationPushOptIn } from "@/components/notifications/NotificationPushOptIn";
+import { Select } from "@/components/ui/Select";
 import { LoadingSpinner } from "@/components/ui/Loading";
-import { cn } from "@/lib/utils";
-import { WargaIdentifyPrompt } from "@/components/warga/WargaIdentifyPrompt";
 
 const FILTERS: { id: NotificationFilter; label: string }[] = [
-  { id: "all", label: "Semua" },
+  { id: "all", label: "Semua notifikasi" },
   { id: "announcement", label: "Pengumuman" },
   { id: "event", label: "Kegiatan" },
   { id: "report", label: "Pengaduan" },
@@ -50,7 +49,7 @@ function dayKey(iso: string): string {
 
 export default function NotifikasiPage() {
   const { identity, ready, change } = useWargaIdentity();
-  const { refreshUnread, setUnreadCount } = usePortalNotifications();
+  const { unreadCount, refreshUnread, setUnreadCount } = usePortalNotifications();
   const wargaId = identity?.wargaId ?? null;
 
   const [filter, setFilter] = useState<NotificationFilter>("all");
@@ -157,91 +156,82 @@ export default function NotifikasiPage() {
     );
   }
 
-  if (!wargaId) {
+  if (!wargaId || !identity) {
     return (
-      <div className="mx-auto max-w-lg space-y-6">
+      <div className="mx-auto max-w-2xl space-y-6">
         <header>
           <h1 className="font-display text-2xl font-bold text-ink">Notifikasi</h1>
           <p className="mt-1 text-sm text-ink-soft">
             Informasi terbaru untuk rumah Anda.
           </p>
         </header>
-        <div className="rounded-2xl border border-sand-200 bg-sand-50 px-5 py-8 text-center">
-          <p className="text-sm text-ink-soft">
-            Pilih blok dan nomor rumah terlebih dahulu agar notifikasi ditampilkan
-            untuk rumah Anda.
+        <div className="rounded-2xl border border-sand-200 bg-white px-6 py-10 text-center">
+          <House className="mx-auto h-8 w-8 text-gold-dark" aria-hidden="true" />
+          <h2 className="mt-4 font-display text-lg font-semibold text-ink">Kabar untuk rumah Anda</h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+            Pilih rumah untuk melihat pengumuman dan kabar yang sesuai.
           </p>
           <button type="button" className="btn-primary mt-4" onClick={change}>
             Pilih rumah saya
           </button>
         </div>
-        <WargaIdentifyPrompt />
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-lg space-y-5">
-      <header className="flex items-end justify-between gap-3">
-        <div>
-          <h1 className="font-display text-2xl font-bold text-ink">Notifikasi</h1>
-          <p className="mt-1 text-sm text-ink-soft">
-            Informasi terbaru untuk rumah Anda.
-          </p>
+    <div className="mx-auto max-w-2xl space-y-5 sm:space-y-6">
+      <header>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl">Notifikasi</h1>
+          {unreadCount > 0 && (
+            <span className="rounded-full bg-[#e6ecdf] px-2.5 py-1 text-[11px] font-semibold text-[#35513d]">{unreadCount} belum dibaca</span>
+          )}
         </div>
-        {unreadInList && (
-          <button
-            type="button"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-gold-dark hover:underline"
-            disabled={markingAll}
-            onClick={() => void handleMarkAll()}
-          >
-            <CheckCheck className="h-3.5 w-3.5" />
-            Tandai semua dibaca
-          </button>
-        )}
+        <p className="mt-2 text-sm text-ink-soft">Kabar untuk rumah {identity.blok}.</p>
       </header>
 
       <NotificationPushOptIn />
 
-      <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
-        {FILTERS.map((f) => (
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Select value={filter} onValueChange={(value) => setFilter(value as NotificationFilter)} aria-label="Jenis notifikasi" className="w-auto">
+          {FILTERS.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
+        </Select>
+        {unreadInList && (
           <button
-            key={f.id}
             type="button"
-            onClick={() => setFilter(f.id)}
-            className={cn(
-              "shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition",
-              filter === f.id
-                ? "bg-gold text-white"
-                : "bg-sand-100 text-ink-soft hover:bg-sand-200"
-            )}
+            aria-label="Tandai semua notifikasi dibaca"
+            title="Tandai semua notifikasi dibaca"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-medium text-gold-dark hover:underline disabled:opacity-50"
+            disabled={markingAll}
+            onClick={() => void handleMarkAll()}
           >
-            {f.label}
+            <CheckCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="sr-only min-[360px]:not-sr-only">{markingAll ? "Menandai…" : "Tandai dibaca"}</span>
           </button>
-        ))}
+        )}
       </div>
 
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
 
       {loading ? (
-        <div className="flex justify-center py-16">
+        <div role="status" aria-label="Memuat notifikasi" className="flex justify-center py-16">
           <LoadingSpinner className="h-8 w-8" />
         </div>
       ) : items.length === 0 ? (
-        <NotificationEmptyState />
+        <NotificationEmptyState category={filter === "all" ? undefined : FILTERS.find((f) => f.id === filter)?.label} />
       ) : (
         <div className="space-y-6">
           {groups.map(([label, rows]) => (
             <section key={label}>
-              <h2 className="mb-2 px-1 text-xs font-semibold uppercase tracking-wider text-ink-faint">
+              <h2 className="mb-3 text-xs font-medium text-ink-soft">
                 {label}
               </h2>
-              <div className="space-y-1">
+              <ul className="divide-y divide-sand-200 overflow-hidden rounded-2xl border border-sand-200 bg-white">
                 {rows.map((item) => (
                   <NotificationItem
                     key={item.id}
@@ -262,7 +252,7 @@ export default function NotifikasiPage() {
                     }
                   />
                 ))}
-              </div>
+              </ul>
             </section>
           ))}
 

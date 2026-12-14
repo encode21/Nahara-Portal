@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import Link from "next/link";
 import {
   KasEntry,
   Pengaduan,
@@ -14,11 +15,12 @@ import { getManualSituationAlerts } from "@/lib/situation/manual";
 import { SaldoCard } from "@/components/dashboard/SaldoCard";
 import { PengaduanTerkini } from "@/components/dashboard/PengaduanTerkini";
 import { SituationCenter } from "@/components/dashboard/SituationCenter";
-import { PetaLingkunganCard } from "@/components/map/PetaLingkunganCard";
+import { DashboardCommunity } from "@/components/dashboard/DashboardCommunity";
 import { QuickActions } from "@/components/dashboard/QuickActions";
 import { DashboardGreeting } from "@/components/dashboard/DashboardGreeting";
 import { WhatsAppGroupCard } from "@/components/dashboard/WhatsAppGroupCard";
-import { Users, Megaphone } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { SeasonalWelcome } from "@/components/seasonal/SeasonalDecorations";
 
 type WargaWithIuranRows = Warga & { iuran: Pick<Iuran, "status" | "bulan">[] };
 
@@ -109,68 +111,44 @@ export default async function DashboardPage() {
   });
 
   return (
-    <div className="space-y-6 sm:space-y-8">
-      <header className="space-y-1">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-dark">
-          Nahara Today
-        </p>
-        <DashboardGreeting />
-      </header>
+    <div className="space-y-5 sm:space-y-7">
+      <SeasonalWelcome>
+        <header className="space-y-1">
+          <DashboardGreeting />
+        </header>
+      </SeasonalWelcome>
+
+      <DashboardCommunity wargaData={wargaData}>
+        <WhatsAppGroupCard />
+      </DashboardCommunity>
 
       <QuickActions />
-
-      <WhatsAppGroupCard />
-
       <SituationCenter bundle={situation} lingkungan={lingkungan} />
 
-      <section>
-        <h2 className="section-title">Ringkasan</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-labelledby="dashboard-summary-title">
+        <h2 id="dashboard-summary-title" className="mb-3 font-display text-lg font-semibold text-ink">Kabar warga</h2>
+        <div className="overflow-hidden rounded-2xl border border-sand-200 bg-white sm:grid sm:grid-cols-2">
           <SaldoCard
             saldo={saldo}
             pemasukanBulan={pemasukanBulan}
             pengeluaranBulan={pengeluaranBulan}
           />
-          <div className="glass-card flex items-start gap-3">
-            <span className="icon-badge">
-              <Users className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-ink-faint">
-                Total Warga Terdaftar
-              </p>
-              <p className="mt-1 font-display text-2xl font-bold text-ink">
-                {wargaList.length}
-              </p>
-            </div>
-          </div>
-          <div className="glass-card flex items-start gap-3">
-            <span className="icon-badge">
-              <Megaphone className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-ink-faint">
-                Menunggu Validasi
-              </p>
-              <p className="mt-1 font-display text-2xl font-bold text-ink">
-                {pengaduanBaru}
-                <span className="ml-2 text-sm font-normal text-ink-soft">
-                  baru
-                </span>
-              </p>
-            </div>
+          <div className="grid grid-cols-2 divide-x divide-sand-200 border-t border-sand-200 sm:border-l sm:border-t-0">
+            <Link href="/info-warga" className="p-5 transition hover:bg-sand-100">
+              <p className="flex items-center justify-between text-xs text-ink-soft">Warga <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></p>
+              <p className="mt-2 font-display text-2xl font-semibold text-ink">{wargaList.length}</p>
+              <p className="mt-1 text-xs text-ink-faint">Terdaftar</p>
+            </Link>
+            <Link href="/pengaduan?tab=validasi" className="p-5 transition hover:bg-sand-100">
+              <p className="flex items-center justify-between text-xs text-ink-soft">Pengaduan <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></p>
+              <p className="mt-2 font-display text-2xl font-semibold text-ink">{pengaduanBaru}</p>
+              <p className="mt-1 text-xs text-ink-faint">Menunggu validasi</p>
+            </Link>
           </div>
         </div>
       </section>
 
       <PengaduanTerkini pengaduan={pengaduanList} />
-
-      <div className="glass-card">
-        <h3 className="mb-4 font-display text-lg font-semibold text-ink">
-          Peta Lingkungan
-        </h3>
-        <PetaLingkunganCard wargaData={wargaData} />
-      </div>
     </div>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { DonasiCampaign } from "@/lib/types";
@@ -159,11 +161,11 @@ export function KasToDonasiForm({ onDone, onCancel }: Props) {
           <label className="label" htmlFor="kas-donasi-campaign">
             Campaign donasi
           </label>
-          <select
+          <Select
             id="kas-donasi-campaign"
             className="input"
             value={campaignId}
-            onChange={(e) => setCampaignId(e.target.value)}
+            onValueChange={(value) => setCampaignId(value)}
             required
           >
             {campaigns.map((c) => (
@@ -171,7 +173,7 @@ export function KasToDonasiForm({ onDone, onCancel }: Props) {
                 {c.judul} — terkumpul {formatCurrency(c.collected_amount)}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
         <div>
           <label className="label" htmlFor="kas-donasi-amount">

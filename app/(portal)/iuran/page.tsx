@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Iuran, Warga } from "@/lib/types";
@@ -263,10 +265,10 @@ export default function IuranPage() {
           </div>
           <div>
             <p className="mb-1.5 text-xs font-medium text-slate-500">Blok</p>
-            <select
+            <Select
               className="input w-auto min-w-[8rem]"
               value={blokFilter}
-              onChange={(e) => setBlokFilter(e.target.value)}
+              onValueChange={(value) => setBlokFilter(value)}
             >
               <option value="">Semua Blok</option>
               {BLOK_ROWS.map((b) => (
@@ -274,7 +276,7 @@ export default function IuranPage() {
                   {b}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
         </div>
         <div className="w-full sm:max-w-xs">

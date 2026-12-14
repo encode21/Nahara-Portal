@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AlertTriangle, CheckCircle2, Plus, Radio } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -218,13 +220,13 @@ export default function SituasiPage() {
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label className="label">Jenis</label>
-              <select
+              <Select
                 className="input"
                 value={form.type}
-                onChange={(e) =>
+                onValueChange={(value) =>
                   setForm((f) => ({
                     ...f,
-                    type: e.target.value as SituationAlertType,
+                    type: value as SituationAlertType,
                   }))
                 }
                 required
@@ -239,17 +241,17 @@ export default function SituasiPage() {
                     {activeTypes.has(t.id) ? " (aktif)" : ""}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
             <div>
               <label className="label">Tingkat</label>
-              <select
+              <Select
                 className="input"
                 value={form.severity}
-                onChange={(e) =>
+                onValueChange={(value) =>
                   setForm((f) => ({
                     ...f,
-                    severity: e.target.value as SituationAlertSeverity,
+                    severity: value as SituationAlertSeverity,
                   }))
                 }
                 required
@@ -259,7 +261,7 @@ export default function SituasiPage() {
                     {s.label}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
           </div>
           <div>

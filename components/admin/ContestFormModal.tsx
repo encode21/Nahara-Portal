@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useState } from "react";
 
 type Props = {
@@ -74,7 +76,7 @@ export function ContestFormModal({ contest, onClose }: Props) {
 
           <div>
             <label className="block text-sm font-medium">Category</label>
-            <select value={category} onChange={(e) => setCategory(e.target.value)} className="mt-1 w-full rounded border px-2 py-1">
+            <Select value={category} onValueChange={(value) => setCategory(value)} className="mt-1 w-full rounded border px-2 py-1">
               <option value="ibu">Ibu</option>
               <option value="bapak">Bapak</option>
               <option value="pasangan">Pasangan</option>
@@ -85,7 +87,7 @@ export function ContestFormModal({ contest, onClose }: Props) {
               <option value="umum">Umum</option>
               <option value="esport">Esport</option>
               <option value="dewasa_remaja">Dewasa & Remaja</option>
-            </select>
+            </Select>
           </div>
 
           <div className="grid grid-cols-2 gap-3">

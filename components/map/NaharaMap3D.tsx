@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { Component, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas } from "@react-three/fiber";
 import { LotPlates } from "@/components/3d/LotPlates";
@@ -114,9 +116,9 @@ export default function NaharaMap3D({ lots, selectedKey, lookupWarga, onSelect, 
     <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
       <p>3D Provisional · Belum terverifikasi · satuan tampilan, bukan meter</p>
       <div className="flex items-center gap-3">
-        <label>Kualitas <select aria-label="Kualitas 3D" value={qualityChoice} onChange={(e) => setQualityChoice(e.target.value as typeof qualityChoice)} className="min-h-10 rounded border bg-white px-2">
+        <label>Kualitas <Select aria-label="Kualitas 3D" value={qualityChoice} onValueChange={(value) => setQualityChoice(value as typeof qualityChoice)} className="min-h-10 rounded border bg-white px-2">
           <option value="auto">Otomatis</option><option value="mobile">Hemat / mobile</option><option value="standard">Standar</option>
-        </select></label>
+        </Select></label>
         <button type="button" disabled={transitioning} className="min-h-10 underline" onClick={() => changeView("MASTERPLAN")}>← Kembali ke Peta</button>
       </div>
     </div>

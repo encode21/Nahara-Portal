@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 const MONTH_OPTIONS = [
   { value: 1, label: "Januari" },
   { value: 2, label: "Februari" },
@@ -48,33 +50,33 @@ export function MonthYearSelect({ value, onChange, years, className = "" }: Prop
       <label className="sr-only" htmlFor="iuran-bulan">
         Bulan
       </label>
-      <select
+      <Select
         id="iuran-bulan"
         className="input w-auto min-w-[9.5rem]"
         value={month}
-        onChange={(e) => emit(year, Number(e.target.value))}
+        onValueChange={(value) => emit(year, Number(value))}
       >
         {MONTH_OPTIONS.map((m) => (
           <option key={m.value} value={m.value}>
             {m.label}
           </option>
         ))}
-      </select>
+      </Select>
       <label className="sr-only" htmlFor="iuran-tahun">
         Tahun
       </label>
-      <select
+      <Select
         id="iuran-tahun"
         className="input w-auto min-w-[6.5rem]"
         value={year}
-        onChange={(e) => emit(Number(e.target.value), month)}
+        onValueChange={(value) => emit(Number(value), month)}
       >
         {yearOptions.map((y) => (
           <option key={y} value={y}>
             {y}
           </option>
         ))}
-      </select>
+      </Select>
     </div>
   );
 }

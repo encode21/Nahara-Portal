@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Vendor, VendorKategori } from "@/lib/types";
@@ -172,10 +174,10 @@ export default function JasaPage() {
       )}
 
       <div className="flex flex-wrap gap-3">
-        <select
+        <Select
           className="input w-auto"
           value={kategoriFilter}
-          onChange={(e) => setKategoriFilter(e.target.value)}
+          onValueChange={(value) => setKategoriFilter(value)}
         >
           <option value="">Semua kategori</option>
           {KATEGORI_LIST.map((k) => (
@@ -183,7 +185,7 @@ export default function JasaPage() {
               {KATEGORI_LABEL[k]}
             </option>
           ))}
-        </select>
+        </Select>
         {canManage && (
           <label className="flex items-center gap-2 text-sm text-slate-600">
             <input
@@ -213,13 +215,13 @@ export default function JasaPage() {
             </div>
             <div>
               <label className="label">Kategori</label>
-              <select
+              <Select
                 className="input"
                 value={form.kategori}
-                onChange={(e) =>
+                onValueChange={(value) =>
                   setForm({
                     ...form,
-                    kategori: e.target.value as VendorKategori,
+                    kategori: value as VendorKategori,
                   })
                 }
               >
@@ -228,7 +230,7 @@ export default function JasaPage() {
                     {KATEGORI_LABEL[k]}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
             <div>
               <label className="label">Telepon</label>

@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useEffect, useState } from "react";
 import { ContestFormModal } from "@/components/admin/ContestFormModal";
 
@@ -58,7 +60,7 @@ export default function AdminContestsPage() {
         </div>
         <div className="flex items-center gap-2">
           <input placeholder="Search title" value={q} onChange={(e) => setQ(e.target.value)} className="rounded border px-2 py-1" />
-          <select value={category} onChange={(e) => setCategory(e.target.value)} className="rounded border px-2 py-1">
+          <Select value={category} onValueChange={(value) => setCategory(value)} className="rounded border px-2 py-1">
             <option value="">All categories</option>
             <option value="ibu">Ibu</option>
             <option value="bapak">Bapak</option>
@@ -68,7 +70,7 @@ export default function AdminContestsPage() {
             <option value="preteen">Preteen</option>
             <option value="art">Art</option>
             <option value="umum">Umum</option>
-          </select>
+          </Select>
           <button className="btn-primary" onClick={() => { setEditing(null); setShowForm(true); }}>
             + Add Lomba
           </button>

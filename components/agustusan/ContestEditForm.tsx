@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useEffect, useState } from "react";
 import type { EventContest, EventContestCategory } from "@/lib/types";
 import { CONTEST_CATEGORY_LABELS } from "@/lib/constants/agustusan";
@@ -149,18 +151,18 @@ export function ContestEditForm({ contest, saving, onCancel, onSave }: Props) {
           <label className="label" htmlFor="contest-category">
             Kategori
           </label>
-          <select
+          <Select
             id="contest-category"
             className="input"
             value={category}
-            onChange={(e) => setCategory(e.target.value as EventContestCategory)}
+            onValueChange={(value) => setCategory(value as EventContestCategory)}
           >
             {CONTEST_CATEGORIES.map((c) => (
               <option key={c} value={c}>
                 {CONTEST_CATEGORY_LABELS[c] ?? c}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
         <div>
           <label className="label" htmlFor="contest-location">

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { Plus_Jakarta_Sans, Syne } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans, Syne } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import {
@@ -17,7 +17,18 @@ import {
 import { getAppSurface, getLandingOrigin, getPortalOrigin } from "@/lib/host";
 import { PwaInstallPrompt } from "@/components/pwa/PwaInstallPrompt";
 import { AppLoaderShell } from "@/components/ui/AppLoaderShell";
+import { SeasonalThemeProvider } from "@/components/seasonal/SeasonalThemeProvider";
+import { isYearEndActive } from "@/lib/seasonal";
 import "./globals.css";
+import "./seasonal.css";
+
+const festiveSerif = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-festive",
+  display: "swap",
+});
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -115,18 +126,21 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const surface = getAppSurface((await headers()).get("host"));
   return (
     <html lang="id">
-      <body className={`${jakarta.variable} ${syne.variable} max-w-[100%] overflow-x-clip font-sans`}>
-        <AppLoaderShell>
-          {children}
-          <PwaInstallPrompt />
-        </AppLoaderShell>
+      <body className={`${jakarta.variable} ${syne.variable} ${festiveSerif.variable} max-w-[100%] overflow-x-clip font-sans`}>
+        <SeasonalThemeProvider initialActive={isYearEndActive(Date.now())} surface={surface}>
+          <AppLoaderShell>
+            {children}
+            <PwaInstallPrompt />
+          </AppLoaderShell>
+        </SeasonalThemeProvider>
         <Analytics />
         <SpeedInsights />
       </body>

@@ -54,7 +54,7 @@ export function DashboardGreeting() {
         {greet}
       </h1>
       <p className="mt-1 text-sm text-ink-soft">
-        Nahara Today · Cluster Nahara, Cimanggis Golf Estate
+        Selamat datang di rumah kita, Nahara.
       </p>
       <button
         type="button"

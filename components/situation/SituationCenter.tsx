@@ -43,7 +43,7 @@ export function SituationCenter({ bundle, lingkungan }: Props) {
 
   return (
     <section className="space-y-3">
-      <h2 className="section-title">Nahara Situation Center</h2>
+      <h2 className="font-display text-lg font-semibold text-ink">Kondisi lingkungan</h2>
 
       <div
         className={cn(
@@ -133,7 +133,7 @@ export function SituationCenter({ bundle, lingkungan }: Props) {
       <button
         type="button"
         onClick={() => setSheetOpen(true)}
-        className="flex w-full min-h-11 items-center justify-between rounded-2xl border border-sand-200 bg-white px-3.5 py-2.5 text-left text-sm font-medium text-ink shadow-soft transition hover:border-gold/35"
+        className="flex min-h-11 items-center gap-2 rounded-lg px-1 text-left text-xs font-medium text-ink-soft transition hover:text-gold-dark"
       >
         <span>Lihat semua kondisi</span>
         <ChevronRight className="h-4 w-4 text-ink-faint" />

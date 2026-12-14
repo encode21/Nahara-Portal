@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
+
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Activity } from "@/lib/types";
@@ -149,11 +151,11 @@ export function RegistrationForm({ onSuccess }: Props) {
         <label htmlFor="activity" className="label">
           Pilih Kegiatan
         </label>
-        <select
+        <Select
           id="activity"
           className="input"
           value={activityId}
-          onChange={(e) => setActivityId(e.target.value)}
+          onValueChange={(value) => setActivityId(value)}
           required
         >
           <option value="">— Pilih kegiatan —</option>
@@ -169,7 +171,7 @@ export function RegistrationForm({ onSuccess }: Props) {
               </option>
             );
           })}
-        </select>
+        </Select>
         {selectedActivity && (
           <div className="mt-2 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
             {selectedActivity.location && (

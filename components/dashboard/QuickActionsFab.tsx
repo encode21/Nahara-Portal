@@ -39,7 +39,7 @@ export function QuickActionsFab() {
   if (pathname.startsWith("/darurat")) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[55] md:hidden">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 md:hidden">
       {open && (
         <button
           type="button"
@@ -50,7 +50,7 @@ export function QuickActionsFab() {
       )}
 
       <div
-        className="pointer-events-none absolute bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 flex flex-col items-end gap-2.5"
+        className="seasonal-quick-actions pointer-events-none absolute bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 flex flex-col items-end gap-2.5"
       >
         {open && (
           <div

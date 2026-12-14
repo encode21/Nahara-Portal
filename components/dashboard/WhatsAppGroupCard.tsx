@@ -1,49 +1,30 @@
 import Image from "next/image";
-import { ExternalLink, MessageCircle } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { WHATSAPP_GROUP } from "@/lib/constants/community";
 
 export function WhatsAppGroupCard() {
   return (
-    <section className="glass-card overflow-hidden" aria-labelledby="whatsapp-group-title">
-      <div className="flex flex-col items-center gap-5 sm:flex-row sm:justify-between">
-        <div className="w-full text-center sm:max-w-xl sm:text-left">
-          <span className="icon-badge mx-auto sm:mx-0">
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <p className="mt-3 text-xs font-medium uppercase tracking-wider text-ink-faint">
-            Grup WhatsApp
-          </p>
-          <h2
-            id="whatsapp-group-title"
-            className="mt-1 font-display text-xl font-semibold text-ink"
-          >
-            {WHATSAPP_GROUP.name}
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-            Scan QR atau gunakan tombol di bawah untuk bergabung dan terhubung
-            dengan warga Nahara.
-          </p>
-          <a
-            href={WHATSAPP_GROUP.inviteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary mt-4 inline-flex w-full items-center justify-center gap-2 sm:w-auto"
-          >
-            Gabung grup WhatsApp
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
+    <section className="flex flex-col overflow-hidden rounded-2xl border border-emerald-900/15 bg-[#174936] text-white" aria-labelledby="whatsapp-group-title">
+      <a
+        href={WHATSAPP_GROUP.inviteUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Gabung grup WhatsApp ${WHATSAPP_GROUP.name}`}
+        className="flex flex-1 flex-col p-4 transition hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white sm:p-5"
+      >
+        <span className="mb-auto flex items-center justify-between text-emerald-100" aria-hidden="true">
+          <MessageCircle className="h-6 w-6" />
+          <ArrowUpRight className="h-4 w-4" />
+        </span>
+        <h2 id="whatsapp-group-title" className="mt-3 font-display text-base font-semibold leading-tight sm:text-lg">Grup WhatsApp</h2>
+        <p className="mt-1 text-xs text-emerald-100">{WHATSAPP_GROUP.name}</p>
+      </a>
+      <details className="border-t border-white/15">
+        <summary className="flex min-h-11 cursor-pointer items-center px-4 text-xs text-emerald-100 transition hover:bg-white/5 sm:px-5">Lihat kode QR</summary>
+        <div className="px-3 pb-3">
+          <Image src={WHATSAPP_GROUP.qrImagePath} alt={`QR untuk bergabung ke grup WhatsApp ${WHATSAPP_GROUP.name}`} width={344} height={260} className="mx-auto h-auto w-[172px] max-w-full rounded-lg bg-white" />
         </div>
-
-        <div className="shrink-0 rounded-xl border border-slate-200 bg-white p-2 shadow-sm">
-          <Image
-            src={WHATSAPP_GROUP.qrImagePath}
-            alt={`QR untuk bergabung ke grup WhatsApp ${WHATSAPP_GROUP.name}`}
-            width={344}
-            height={260}
-            className="h-auto w-[172px] max-w-full"
-          />
-        </div>
-      </div>
+      </details>
     </section>
   );
 }
