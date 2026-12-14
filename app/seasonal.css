@@ -3,6 +3,7 @@
   --festive-pine: #122d23;
   --festive-gold: #e6cca0;
   --festive-ivory: #faf6ec;
+  --festive-header: #f4eae0;
 }
 
 .seasonal-serif { font-family: var(--font-festive), Georgia, serif; font-weight: 400; }
@@ -14,7 +15,7 @@
 
 .seasonal-root[data-seasonal="true"] .seasonal-header,
 .seasonal-login .seasonal-login-header {
-  isolation: isolate; background: var(--festive-ivory); border-color: #e1d8c7; padding-block: 10px;
+  isolation: isolate; background: var(--festive-header); border-color: #e1d8c7; padding-block: 10px;
 }
 .seasonal-header-backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .seasonal-header-backdrop img { object-fit: cover; object-position: center 32%; }
@@ -37,7 +38,7 @@
     backdrop-filter: none;
   }
   .seasonal-root[data-seasonal="true"][data-seasonal-surface="portal"] .seasonal-header {
-    background-color: var(--festive-ivory);
+    background-color: var(--festive-header);
   }
 }
 
