@@ -62,7 +62,7 @@ export function PortalDesktopNav() {
 
   return (
     <nav
-      className="hidden border-t border-sand-200 md:block"
+      className="hidden md:block"
       aria-label="Navigasi portal"
     >
       <div className="mx-auto flex max-w-7xl items-center gap-1 px-4 py-1.5 lg:px-6">

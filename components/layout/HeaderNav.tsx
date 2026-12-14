@@ -286,7 +286,12 @@ export function HeaderNav() {
         "seasonal-header z-50 w-full max-w-[100%]",
         landingOverlay
           ? "absolute inset-x-0 top-0 border-b border-white/10 bg-slate-950/25 backdrop-blur-sm"
-          : "sticky top-0 border-b border-sand-200 bg-white/90 shadow-soft backdrop-blur",
+          : surface === "portal"
+            ? cn(
+                "sticky top-0 bg-sand-50 transition-shadow duration-200 motion-reduce:transition-none",
+                scrolled ? "shadow-soft" : "shadow-none",
+              )
+            : "sticky top-0 border-b border-sand-200 bg-white/90 shadow-soft backdrop-blur",
       )}
     >
       {/* Bar 1: logo + actions (menu always visible on mobile) */}
