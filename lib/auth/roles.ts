@@ -70,6 +70,12 @@ export function isPortalAdmin(user: User | null | undefined): boolean {
   return getPortalRole(user) === "admin";
 }
 
+/** Admin atau panitia — boleh membaca usulan pencalonan. */
+export function canReadPencalonan(user: User | null | undefined): boolean {
+  const role = getPortalRole(user);
+  return role === "admin" || role === "panitia";
+}
+
 export function isPortalStaff(user: User | null | undefined): boolean {
   const role = getPortalRole(user);
   return role === "estate" || role === "rtrw";

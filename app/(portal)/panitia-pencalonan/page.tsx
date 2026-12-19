@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import { getPortalRole } from "@/lib/auth/roles";
+import { canReadPencalonan } from "@/lib/auth/roles";
 
 export const dynamic = "force-dynamic";
 
@@ -40,8 +40,8 @@ export default async function PanitiaPencalonanPage() {
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  if (getPortalRole(user) !== "panitia") {
-    return <p className="py-10 text-center text-sm text-slate-500">Halaman ini khusus akun panitia.</p>;
+  if (!canReadPencalonan(user)) {
+    return <p className="py-10 text-center text-sm text-slate-500">Halaman ini khusus akun admin atau panitia.</p>;
   }
 
   const { data, error } = await supabase

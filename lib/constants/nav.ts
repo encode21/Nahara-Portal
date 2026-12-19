@@ -124,6 +124,7 @@ export function getNavItemsForAccess(opts: {
     } else {
       items.push(situasiNavItem);
     }
+    items.push(panitiaNavItem);
     return items;
   }
 
