@@ -24,12 +24,12 @@ export default function PortalLayout({
           <MobileNavSpacer>
             <Footer />
           </MobileNavSpacer>
-          <QuickActionsFab />
-          <MobileNav />
-          <WargaIdentifyPrompt />
-          <SeasonalEcardModal />
-          <WargaPresenceHeartbeat />
         </div>
+        <QuickActionsFab />
+        <MobileNav />
+        <WargaIdentifyPrompt />
+        <SeasonalEcardModal />
+        <WargaPresenceHeartbeat />
       </PortalNotificationsProvider>
     </WargaIdentityProvider>
   );

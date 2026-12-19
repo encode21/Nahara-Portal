@@ -3,12 +3,8 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    @apply overflow-x-clip;
-  }
-
   body {
-    @apply max-w-[100%] overflow-x-clip bg-sand-50 text-ink antialiased;
+    @apply max-w-[100%] bg-sand-50 text-ink antialiased;
   }
 
   h1,

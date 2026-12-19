@@ -146,11 +146,15 @@
     background: linear-gradient(180deg, #eee1c8 0, #faf5e9 520px, #f3ebda 100%);
   }
   .seasonal-root[data-seasonal="true"] .seasonal-mobile-nav {
+    position: fixed;
     left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
     max-width: 520px; min-height: 62px; margin-inline: auto; padding: 4px; border-radius: 100px;
     isolation: isolate; border: 0; background: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
     box-shadow: 0 8px 24px #0000001f, inset 0 1px 1px #fffffff0, inset 0 -1px 1px #ffffffa3;
   }
   .seasonal-root[data-seasonal="true"] .seasonal-mobile-nav::before {
@@ -161,6 +165,8 @@
   }
   .seasonal-root[data-seasonal="true"] .seasonal-nav-fade {
     display: block; position: fixed; inset: auto 0 0; height: calc(108px + env(safe-area-inset-bottom)); z-index: 49; pointer-events: none;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
     background: linear-gradient(to bottom, #ffffff00 0%, #ffffff0d 55%, #ffffff26 100%);
   }
   .seasonal-root[data-seasonal="true"] .seasonal-nav-items { position: relative; z-index: 1; min-height: 54px; padding: 0; max-width: none; }
@@ -323,12 +329,12 @@
   gap: 20px;
   cursor: pointer;
   perspective: 1200px;
-  transition: opacity 420ms ease, transform 420ms cubic-bezier(.22, 1, .36, 1);
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(.22, 1, .36, 1);
 }
 .seasonal-ecard-shell[data-stage="revealed"] .seasonal-envelope-stage {
   position: absolute;
   opacity: 0;
-  transform: translateY(28px) scale(0.92);
+  transform: translateY(36px) scale(0.92);
   pointer-events: none;
 }
 
@@ -337,7 +343,7 @@
   width: min(86vw, 420px);
   aspect-ratio: 4 / 2.75;
   transform-style: preserve-3d;
-  animation: seasonal-envelope-enter 480ms cubic-bezier(.16, 1, .3, 1) both;
+  animation: seasonal-envelope-enter 720ms cubic-bezier(.16, 1, .3, 1) both;
 }
 
 .seasonal-envelope-back {
@@ -357,14 +363,14 @@
   bottom: 8%;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 10px 28px #00000044;
+  box-shadow: 0 14px 36px #00000052;
   transform: translateY(0) scale(0.94);
   opacity: 0;
-  transition: transform 680ms cubic-bezier(.16, 1, .3, 1) 240ms, opacity 260ms ease 180ms;
+  transition: transform 1100ms cubic-bezier(.16, 1, .3, 1) 620ms, opacity 420ms ease 520ms;
   z-index: 2;
 }
 .seasonal-ecard-shell[data-stage="opening"] .seasonal-envelope-card-peek {
-  transform: translateY(-44%) scale(1.02);
+  transform: translateY(-56%) scale(1.04);
   opacity: 1;
 }
 
@@ -411,7 +417,7 @@
   height: 58%;
   transform-origin: top center;
   transform: rotateX(0deg);
-  transition: transform 620ms cubic-bezier(.25, .8, .25, 1);
+  transition: transform 1050ms cubic-bezier(.22, .68, .22, 1) 140ms;
   z-index: 4;
   border-top-left-radius: 12px;
   border-top-right-radius: 12px;
@@ -439,11 +445,11 @@
   background: radial-gradient(circle at 35% 30%, #8a1d30 0%, #5c0f1b 70%, #3d0811 100%);
   border: 2px solid #e6cca099;
   box-shadow: 0 6px 18px #00000059, inset 0 1px 2px #ffffff33;
-  transition: opacity 260ms ease, transform 300ms ease;
+  transition: opacity 480ms ease, transform 520ms ease;
 }
 .seasonal-ecard-shell[data-stage="opening"] .seasonal-envelope-seal {
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.7);
+  transform: translate(-50%, -50%) scale(0.72);
 }
 
 .seasonal-envelope-caption {
@@ -463,10 +469,10 @@
   align-items: center;
   gap: 16px;
   opacity: 0;
-  transform: translateY(22px) scale(0.94);
+  transform: translateY(24px) scale(0.93);
   pointer-events: none;
   position: absolute;
-  transition: opacity 460ms ease, transform 520ms cubic-bezier(.16, 1, .3, 1);
+  transition: opacity 680ms ease, transform 720ms cubic-bezier(.16, 1, .3, 1);
 }
 .seasonal-ecard-shell[data-stage="revealed"] .seasonal-ecard-revealed {
   position: relative;

@@ -57,8 +57,8 @@ export function SeasonalEcardModal() {
     }
 
     setStage("sealed");
-    const t1 = window.setTimeout(() => setStage("opening"), 480);
-    const t2 = window.setTimeout(() => setStage("revealed"), 1420);
+    const t1 = window.setTimeout(() => setStage("opening"), 1100);
+    const t2 = window.setTimeout(() => setStage("revealed"), 3050);
     timersRef.current = [t1, t2];
   }, [clearTimers]);
 
@@ -77,22 +77,32 @@ export function SeasonalEcardModal() {
     } catch {
       // Ignore storage errors in private browsing modes.
     }
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("ecard")) {
+      url.searchParams.delete("ecard");
+      window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+    }
   }, [clearTimers]);
 
-  // Auto-open once per device when accessing the portal during the seasonal window
+  // Auto-open via ?ecard=1 share link (always) or once per device on first seasonal visit
   useEffect(() => {
-    if (!active || showPrompt) return;
+    if (!active) return;
+    const forceFromLink =
+      new URLSearchParams(window.location.search).get("ecard") === "1";
+
+    if (!forceFromLink && showPrompt) return;
+
     let seen = false;
     try {
       seen = window.localStorage.getItem(STORAGE_KEY) === "1";
     } catch {
       seen = false;
     }
-    if (seen) return;
+    if (!forceFromLink && seen) return;
 
     const timer = window.setTimeout(() => {
       handleOpen();
-    }, 700);
+    }, forceFromLink ? 350 : 700);
     return () => window.clearTimeout(timer);
   }, [active, showPrompt, handleOpen]);
 
@@ -125,10 +135,14 @@ export function SeasonalEcardModal() {
     if (stage === "sealed") {
       clearTimers();
       setStage("opening");
-      const t = window.setTimeout(() => setStage("revealed"), 900);
+      const t = window.setTimeout(() => setStage("revealed"), 1950);
       timersRef.current = [t];
     }
   };
+
+  const getShareUrl = () => `${window.location.origin}/dashboard?ecard=1`;
+  const getShareMessage = () =>
+    `${SHARE_TEXT}\n\nBuka kartu ucapan:\n${getShareUrl()}`;
 
   const triggerDownload = useCallback((blob: Blob) => {
     const url = URL.createObjectURL(blob);
@@ -154,10 +168,9 @@ export function SeasonalEcardModal() {
 
   const handleCopyGreeting = async () => {
     try {
-      const shareUrl = window.location.origin;
-      await navigator.clipboard.writeText(`${SHARE_TEXT}\n\n${shareUrl}`);
+      await navigator.clipboard.writeText(getShareMessage());
       setCopied(true);
-      setStatusMessage("Ucapan & tautan portal disalin.");
+      setStatusMessage("Ucapan & link e-card disalin.");
       window.setTimeout(() => setCopied(false), 2500);
     } catch {
       setStatusMessage("Gagal menyalin ke clipboard.");
@@ -168,6 +181,8 @@ export function SeasonalEcardModal() {
     if (sharing) return;
     setSharing(true);
     setStatusMessage(null);
+    const shareUrl = getShareUrl();
+    const shareMessage = getShareMessage();
     try {
       const response = await fetch(ECARD_IMAGE_PATH);
       const blob = await response.blob();
@@ -179,7 +194,7 @@ export function SeasonalEcardModal() {
         await navigator.share({
           files: [file],
           title: SHARE_TITLE,
-          text: SHARE_TEXT,
+          text: shareMessage,
         });
         setStatusMessage("Terima kasih telah membagikan ucapan Nahara.");
         return;
@@ -189,17 +204,17 @@ export function SeasonalEcardModal() {
         await navigator.share({
           title: SHARE_TITLE,
           text: SHARE_TEXT,
-          url: window.location.origin,
+          url: shareUrl,
         });
         setStatusMessage("Terima kasih telah membagikan ucapan Nahara.");
         return;
       }
 
-      // Desktop fallback: download the e-card image and open WhatsApp Web text share
+      // Desktop fallback: download the e-card image and open WhatsApp Web text + link share
       triggerDownload(blob);
-      const waText = encodeURIComponent(`${SHARE_TEXT}\n\n${window.location.origin}`);
+      const waText = encodeURIComponent(shareMessage);
       window.open(`https://wa.me/?text=${waText}`, "_blank", "noopener,noreferrer");
-      setStatusMessage("E-card diunduh — siap dilampirkan di WhatsApp.");
+      setStatusMessage("E-card diunduh & link ucapan siap dibagikan di WhatsApp.");
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {
         return;

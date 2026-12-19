@@ -143,7 +143,7 @@ export default async function RootLayout({
   const themeColor = seasonalActive ? YEAR_END_THEME.themeColor : THEME_COLOR;
   return (
     <html lang="id" style={{ backgroundColor: themeColor, colorScheme: "light" }}>
-      <body style={{ backgroundColor: themeColor }} className={`${jakarta.variable} ${syne.variable} ${festiveSerif.variable} max-w-[100%] overflow-x-clip font-sans`}>
+      <body style={{ backgroundColor: themeColor }} className={`${jakarta.variable} ${syne.variable} ${festiveSerif.variable} max-w-[100%] font-sans`}>
         <SeasonalThemeProvider initialActive={seasonalActive} surface={surface}>
           <AppLoaderShell>
             {children}
