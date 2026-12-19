@@ -6,6 +6,7 @@ import { WargaIdentityProvider } from "@/lib/hooks/useWargaIdentity";
 import { PortalNotificationsProvider } from "@/lib/hooks/usePortalNotifications";
 import { WargaIdentifyPrompt } from "@/components/warga/WargaIdentifyPrompt";
 import { WargaPresenceHeartbeat } from "@/components/warga/WargaPresenceHeartbeat";
+import { SeasonalEcardModal } from "@/components/seasonal/SeasonalEcardModal";
 
 export default function PortalLayout({
   children,
@@ -26,6 +27,7 @@ export default function PortalLayout({
           <QuickActionsFab />
           <MobileNav />
           <WargaIdentifyPrompt />
+          <SeasonalEcardModal />
           <WargaPresenceHeartbeat />
         </div>
       </PortalNotificationsProvider>

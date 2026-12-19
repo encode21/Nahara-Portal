@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { Snowflake } from "lucide-react";
+import { MailOpen, Snowflake } from "lucide-react";
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { YEAR_END_THEME } from "@/lib/seasonal";
+import { openSeasonalEcard } from "./SeasonalEcardModal";
 import { useSeasonalTheme } from "./SeasonalThemeProvider";
 
 export function SeasonalMotionArea({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -55,6 +56,14 @@ export function SeasonalWelcome({ children }: { children: ReactNode }) {
       <div className="seasonal-welcome-message">
         <p className="seasonal-serif">Selamat Natal 2026<br /><span>& Tahun Baru 2027</span></p>
         <p>Damai dan kehangatan untuk setiap rumah.</p>
+        <button
+          type="button"
+          onClick={openSeasonalEcard}
+          className="seasonal-ecard-trigger"
+        >
+          <MailOpen size={14} aria-hidden="true" />
+          <span>Buka & Bagikan E-Card</span>
+        </button>
       </div>
       <div className="seasonal-welcome-garland" aria-hidden="true" data-seasonal-decoration>
         <Image src="/assets/seasonal/christmas-garland.webp" alt="" fill sizes="(max-width: 640px) 200px, 380px" />
